@@ -85,11 +85,11 @@ if (url):
             'preferredcodec': 'wav',
         }],
         'outtmpl': 'test',
-        'write-thumbnail': 'True',
+        'writethumbnail': True,
     }
     def download_from_url(url):
         ydl.download([url])
-        stream = ffmpeg.input('output.m4a')
+        stream = ffmpeg.input('test.wav')
         stream = ffmpeg.output(stream, 'output.wav')
 
 
