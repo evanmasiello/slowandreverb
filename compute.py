@@ -183,9 +183,10 @@ def animate_rain(i, circles, wf, color, max_y, max_point_size, min_amp_ratio):
     for circle in circles:
       circle.set_color(color)
   for i, circle in enumerate(circles):
-    if (Y[i] < min_amp_ratio):
+    if Y[i] < min_amp_ratio:
       circle.set_radius(0.05)
-    circle.set_radius(Y[i] / Y_max * max_point_size)
+    else:
+      circle.set_radius(Y[i] / Y_max * max_point_size)
 
   return circles,
 
