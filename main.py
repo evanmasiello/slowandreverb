@@ -12,6 +12,7 @@ import wave
 import click
 import os
 
+import compute as _compute
 from compute import plt, compute, WIDTH, HEIGHT, \
  SAMPLE_SIZE, CHANNELS, RATE, FPS
 
@@ -30,6 +31,11 @@ def main(filename, method, color, output):
   plt.rcParams['figure.figsize'] = (1.0 * WIDTH / dpi, 1.0 * HEIGHT / dpi)
 
   wf = wave.open(filename + '.wav', 'rb')
+
+  # Use the actual file sample rate instead of the hardcoded RATE, otherwise
+  # the frame indexing (and thus the animation timing) is wrong for any file
+  # that is not exactly 48000 Hz.
+  _compute.RATE = wf.getframerate()
 
   # print(wf.getnchannels())
   # print(CHANNELS)
